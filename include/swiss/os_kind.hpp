@@ -16,7 +16,7 @@ enum class os_kind : std::uint8_t {
   kUnix,
 };
 
-#ifdef _WIN32
+#if defined(_WIN32)
 #define SWISS_OS_KIND kWindows
 #elif __APPLE__ || __MACH__
 #define SWISS_OS_KIND kMacOS
@@ -29,7 +29,7 @@ enum class os_kind : std::uint8_t {
 #endif
 
 constexpr auto get_os_kind() noexcept -> os_kind {
-#ifdef SWISS_OS_KIND
+#if defined(SWISS_OS_KIND)
   return os_kind::SWISS_OS_KIND;
 #else
   static_assert(false, "get_os_kind(): unknown os");

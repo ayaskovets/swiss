@@ -1,10 +1,17 @@
 #pragma once
 
 #include <concepts>
+#include <type_traits>
 #include <utility>
 #include <variant>
 
 namespace swiss {
+
+/**
+ * @brief Plain old data type
+ */
+template <typename T>
+concept pod = std::is_trivial_v<T> && std::is_standard_layout_v<T>;
 
 /**
  * @brief Invocable returning void

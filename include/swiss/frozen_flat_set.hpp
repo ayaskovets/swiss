@@ -124,7 +124,7 @@ class frozen_flat_set final {
 
  private:
   std::array<T, Size> keys_;
-  key_compare comp_;
+  [[no_unique_address]] key_compare comp_;
 };
 
 }  // namespace swiss

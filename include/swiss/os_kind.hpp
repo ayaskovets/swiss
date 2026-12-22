@@ -3,34 +3,40 @@
 #include <cstdint>
 #include <format>
 
+#define SWISS_OS_WINDOWS 0
+#define SWISS_OS_MACOS 1
+#define SWISS_OS_LINUX 2
+#define SWISS_OS_FREEBSD 3
+#define SWISS_OS_UNIX 4
+
+#if defined(_WIN32)
+#define SWISS_OS_KIND SWISS_OS_WINDOWS
+#elif defined(__APPLE__) || defined(__MACH__)
+#define SWISS_OS_KIND SWISS_OS_MACOS
+#elif defined(__linux__)
+#define SWISS_OS_KIND SWISS_OS_LINUX
+#elif defined(__FreeBSD__)
+#define SWISS_OS_KIND SWISS_OS_FREEBSD
+#elif defined(__unix) || defined(__unix__)
+#define SWISS_OS_KIND SWISS_OS_UNIX
+#endif
+
 namespace swiss {
 
 /**
  * @brief OS family
  */
 enum class os_kind : std::uint8_t {
-  kWindows,
-  kMacOS,
-  kLinux,
-  kFreeBSD,
-  kUnix,
+  kWindows = SWISS_OS_WINDOWS,
+  kMacOS   = SWISS_OS_MACOS,
+  kLinux   = SWISS_OS_LINUX,
+  kFreeBSD = SWISS_OS_FREEBSD,
+  kUnix    = SWISS_OS_UNIX,
 };
-
-#if defined(_WIN32)
-#define SWISS_OS_KIND kWindows
-#elif __APPLE__ || __MACH__
-#define SWISS_OS_KIND kMacOS
-#elif __linux__
-#define SWISS_OS_KIND kLinux
-#elif __FreeBSD__
-#define SWISS_OS_KIND kFreeBSD
-#elif __unix || __unix__
-#define SWISS_OS_KIND kUnix
-#endif
 
 constexpr auto get_os_kind() noexcept -> os_kind {
 #if defined(SWISS_OS_KIND)
-  return os_kind::SWISS_OS_KIND;
+  return os_kind{SWISS_OS_KIND};
 #else
   static_assert(false, "get_os_kind(): unknown os");
 #endif

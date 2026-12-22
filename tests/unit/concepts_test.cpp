@@ -24,6 +24,15 @@ struct member_operator_awaiter final {
 
 }  // namespace
 
+TEST(concepts, invocable_with_result) {
+  static_assert(swiss::invocable_with_result<int(int), int, int>);
+  static_assert(!swiss::invocable_with_result<int(int), double, int>);
+  static_assert(!swiss::invocable_with_result<int(int), void, int>);
+  static_assert(!swiss::invocable_with_result<int(int), int>);
+  static_assert(swiss::invocable_with_result<int &(), int &>);
+  static_assert(!swiss::invocable_with_result<int &(), int>);
+}
+
 TEST(concepts, void_invocable) {
   static_assert(swiss::void_invocable<decltype([]() -> void {})>);
   static_assert(!swiss::void_invocable<decltype([]() -> int { return 0; })>);

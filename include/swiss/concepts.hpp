@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <concepts>
 #include <type_traits>
 #include <utility>
@@ -14,19 +15,25 @@ template <typename T>
 concept pod = std::is_trivial_v<T> && std::is_standard_layout_v<T>;
 
 /**
+ * @brief Invocable returning exactly Result, including reference qualifiers
+ */
+template <typename T, typename Result, typename... Args>
+concept invocable_with_result =
+    std::invocable<T, Args...> &&
+    std::same_as<std::invoke_result_t<T, Args...>, Result>;
+
+/**
  * @brief Invocable returning void
  */
 template <typename T, typename... Args>
-concept void_invocable = std::invocable<T, Args...> &&
-                         std::is_same_v<std::invoke_result_t<T, Args...>, void>;
+concept void_invocable = invocable_with_result<T, void, Args...>;
 
 /**
  * @brief Invocable returning void that does not throw
  */
 template <typename T, typename... Args>
 concept nothrow_void_invocable =
-    std::is_nothrow_invocable_v<T, Args...> &&
-    std::is_same_v<std::invoke_result_t<T, Args...>, void>;
+    void_invocable<T, Args...> && std::is_nothrow_invocable_v<T, Args...>;
 
 /**
  * @brief Inverse of std::same_as

@@ -34,14 +34,14 @@ TEST(concepts, invocable_with_result) {
 }
 
 TEST(concepts, void_invocable) {
-  static_assert(swiss::void_invocable<decltype([]() -> void {})>);
-  static_assert(!swiss::void_invocable<decltype([]() -> int { return 0; })>);
+  static_assert(swiss::void_invocable<decltype([] -> void {})>);
+  static_assert(!swiss::void_invocable<decltype([] -> int { return 0; })>);
 }
 
 TEST(concepts, nothrow_void_invocable) {
   static_assert(
-      swiss::nothrow_void_invocable<decltype([]() noexcept -> void {})>);
-  static_assert(!swiss::nothrow_void_invocable<decltype([]() noexcept -> int {
+      swiss::nothrow_void_invocable<decltype([] noexcept -> void {})>);
+  static_assert(!swiss::nothrow_void_invocable<decltype([] noexcept -> int {
     return 0;
   })>);
 }

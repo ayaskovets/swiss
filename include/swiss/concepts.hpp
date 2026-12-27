@@ -94,10 +94,10 @@ using co_await_result_t =
 
 template <typename Needle, typename... Haystack>
 constexpr std::size_t count_in_pack =
-    []() -> std::size_t { return (std::is_same_v<Needle, Haystack> + ...); }();
+    [] -> std::size_t { return (std::is_same_v<Needle, Haystack> + ...); }();
 
 template <typename Needle, typename... Haystack>
-constexpr std::size_t index_in_pack = []() -> std::size_t {
+constexpr std::size_t index_in_pack = [] -> std::size_t {
   static_assert((std::is_same_v<Needle, Haystack> || ...),
                 "index_in_pack: not found");
 

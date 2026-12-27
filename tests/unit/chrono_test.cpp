@@ -33,7 +33,7 @@ TEST(tls_mocked_clock, smoke) {
   swiss::tls_mocked_clock<>::set(now - std::chrono::seconds(1));
   EXPECT_EQ(swiss::tls_mocked_clock<>::now(), now - std::chrono::seconds(1));
 
-  std::jthread const thread([now]() -> void {
+  std::jthread const thread([now] -> void {
     EXPECT_NE(swiss::tls_mocked_clock<>::now(), now - std::chrono::seconds(1));
   });
 

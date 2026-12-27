@@ -21,9 +21,9 @@ class alignas(Alignment) aligned {
 
  public:
   template <typename... Args>
-    requires(std::constructible_from<T, Args...>)
   explicit constexpr aligned(Args &&... args) noexcept(
       std::is_nothrow_constructible_v<T, Args...>)
+    requires(std::constructible_from<T, Args...>)
       : value_(std::forward<Args>(args)...) {}
 
  public:

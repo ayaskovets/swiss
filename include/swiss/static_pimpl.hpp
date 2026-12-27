@@ -25,9 +25,10 @@ class static_pimpl {
 
  public:
   template <typename... Args>
-    requires(std::constructible_from<T, Args...>)
   explicit constexpr static_pimpl(Args &&... args) noexcept(
-      std::is_nothrow_constructible_v<T, Args...>) {
+      std::is_nothrow_constructible_v<T, Args...>)
+    requires(std::constructible_from<T, Args...>)
+  {
     std::construct_at(storage(), std::forward<Args>(args)...);
   }
 
@@ -87,9 +88,7 @@ class static_pimpl {
   }
 
  public:
-  constexpr auto operator*() noexcept -> reference {
-    return *operator->();
-  }
+  constexpr auto operator*() noexcept -> reference { return *operator->(); }
   constexpr auto operator*() const noexcept -> const_reference {
     return *operator->();
   }

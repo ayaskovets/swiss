@@ -24,9 +24,8 @@ class unchecked_any {
       : unchecked_any(std::in_place_type<T>, std::move(value)) {}
 
   template <typename T, typename... Args>
-    requires(!std::is_array_v<T>)
   explicit constexpr unchecked_any(std::in_place_type_t<T>, Args &&... args)
-    requires(std::constructible_from<T, Args...>)
+    requires(!std::is_array_v<T> && std::constructible_from<T, Args...>)
       : delete_([](void * ptr) noexcept -> void {
           // NOLINTNEXTLINE(cppcoreguidelines-owning-memory)
           delete static_cast<T *>(ptr);

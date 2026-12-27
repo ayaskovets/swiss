@@ -80,7 +80,7 @@ class sealable_stack final {
   [[nodiscard]] constexpr auto empty() const noexcept -> bool { return !top(); }
 
   [[nodiscard]] constexpr auto sealed() const noexcept -> bool {
-    return node::is_seal(top_.load(std::memory_order::acquire));
+    return node::is_sealed(top_.load(std::memory_order::acquire));
   }
 
  private:
@@ -181,7 +181,7 @@ class sealable_stack<T>::node final {
     return address == 0 ? nullptr : reinterpret_cast<node *>(address);
   }
 
-  [[nodiscard]] static constexpr auto is_seal(node const * ptr) noexcept
+  [[nodiscard]] static constexpr auto is_sealed(node const * ptr) noexcept
       -> bool {
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
     return (reinterpret_cast<std::uintptr_t>(ptr) & kSealedBit) != 0;

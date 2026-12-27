@@ -1,5 +1,6 @@
 #pragma once
 
+#include <functional>
 #include <iostream>
 #include <string>
 
@@ -17,20 +18,22 @@ class rule_of_five_logger {
  public:
   explicit constexpr rule_of_five_logger(std::ostream & ostream,
                                          std::string tag) noexcept
-      : ostream_(ostream), tag_(std::move(tag)) {
-    ostream_ << "rule_of_five_logger::rule_of_five_logger({" << tag_ << "})\n";
+      : ostream_(std::ref(ostream)), tag_(std::move(tag)) {
+    ostream_.get() << "rule_of_five_logger::rule_of_five_logger({" << tag_
+                   << "})\n";
   }
 
   constexpr rule_of_five_logger(rule_of_five_logger const & that) noexcept
       : ostream_(that.ostream_), tag_(that.tag_) {
-    ostream_ << "rule_of_five_logger::rule_of_five_logger(rule_of_five_logger "
-                "const&{"
-             << that.tag_ << "})\n";
+    ostream_.get()
+        << "rule_of_five_logger::rule_of_five_logger(rule_of_five_logger "
+           "const&{"
+        << that.tag_ << "})\n";
   }
 
   constexpr rule_of_five_logger(rule_of_five_logger && that) noexcept
       : ostream_(that.ostream_), tag_(std::move(that.tag_)) {
-    ostream_
+    ostream_.get()
         << "rule_of_five_logger::rule_of_five_logger(rule_of_five_logger &&{"
         << that.tag_ << "})\n";
     that.tag_ = kMovedFromTag;
@@ -41,8 +44,9 @@ class rule_of_five_logger {
     if (this != &that) {
       tag_ = that.tag_;
     }
-    ostream_ << "rule_of_five_logger::operator=(rule_of_five_logger const&{"
-             << that.tag_ << "})\n";
+    ostream_.get()
+        << "rule_of_five_logger::operator=(rule_of_five_logger const&{"
+        << that.tag_ << "})\n";
     return *this;
   }
 
@@ -51,18 +55,18 @@ class rule_of_five_logger {
     if (this != &that) {
       tag_ = that.tag_;
     }
-    ostream_ << "rule_of_five_logger::operator=(rule_of_five_logger &&{"
-             << that.tag_ << "})\n";
+    ostream_.get() << "rule_of_five_logger::operator=(rule_of_five_logger &&{"
+                   << that.tag_ << "})\n";
     return *this;
   }
 
   constexpr ~rule_of_five_logger() noexcept {
-    ostream_ << "rule_of_five_logger::~rule_of_five_logger({" << tag_ << "})\n";
+    ostream_.get() << "rule_of_five_logger::~rule_of_five_logger({" << tag_
+                   << "})\n";
   }
 
  private:
-  // NOLINTNEXTLINE(cppcoreguidelines-avoid-const-or-ref-data-members)
-  std::ostream & ostream_;
+  std::reference_wrapper<std::ostream> ostream_;
   std::string tag_;
 };
 

@@ -6,7 +6,7 @@
 namespace swiss {
 
 /**
- * @brief Throw an exception of the provided type or terminated the program if
+ * @brief Throw an exception of the provided type. Abort the program if it is
  * compiled with -fno-exceptions
  * @warning Intended to be used only in public headers
  */

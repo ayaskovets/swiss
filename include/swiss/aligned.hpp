@@ -27,7 +27,8 @@ class alignas(Alignment) aligned {
       : value_(std::forward<Args>(args)...) {}
 
  public:
-  constexpr auto operator<=>(aligned const & that) const = default;
+  constexpr auto operator<=>(aligned const & that) const -> auto = default;
+  constexpr auto operator==(aligned const & that) const -> bool  = default;
 
  public:
   constexpr auto operator*() noexcept -> reference { return value_; }

@@ -45,7 +45,7 @@ class unchecked_any {
         data_(std::exchange(that.data_, nullptr)),
         clone_(std::exchange(that.clone_, nullptr)) {}
 
-  constexpr auto operator=(unchecked_any that) -> unchecked_any & {
+  constexpr auto operator=(unchecked_any that) noexcept -> unchecked_any & {
     std::swap(this->delete_, that.delete_);
     std::swap(this->data_, that.data_);
     std::swap(this->clone_, that.clone_);
@@ -60,7 +60,7 @@ class unchecked_any {
 
  public:
   template <typename T>
-  constexpr auto operator=(T value) -> unchecked_any & {
+  constexpr auto operator=(T value) noexcept -> unchecked_any & {
     *this = unchecked_any(std::move(value));
     return *this;
   }

@@ -29,6 +29,7 @@ class strong_typedef {
 
  public:
   constexpr auto operator<=>(strong_typedef const &) const -> auto = default;
+  constexpr auto operator==(strong_typedef const &) const -> bool  = default;
 
  public:
   constexpr auto operator*() noexcept -> reference { return underlying_; }

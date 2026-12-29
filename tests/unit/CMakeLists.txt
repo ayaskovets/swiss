@@ -36,6 +36,7 @@ set(SOURCES
     mocked_clock_test.cpp
     overloaded_test.cpp
     predicates_test.cpp
+    refined_test.cpp
     scope_exit_test.cpp
     scope_fail_test.cpp
     sealable_stack_test.cpp

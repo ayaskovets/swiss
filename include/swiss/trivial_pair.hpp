@@ -18,7 +18,8 @@ struct trivial_pair {
   U second;
   // NOLINTEND(misc-non-private-member-variables-in-classes)
 
-  constexpr auto operator<=>(trivial_pair const &) const = default;
+  constexpr auto operator<=>(trivial_pair const &) const -> auto = default;
+  constexpr auto operator==(trivial_pair const &) const -> bool  = default;
 };
 
 template <typename T, typename U>

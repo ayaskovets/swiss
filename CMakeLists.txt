@@ -18,7 +18,6 @@ add_library(swiss::swiss ALIAS swiss)
 set(HEADERS
     include/swiss/aligned.hpp
     include/swiss/badge.hpp
-    include/swiss/chrono.hpp
     include/swiss/concepts.hpp
     include/swiss/ebo.hpp
     include/swiss/frozen_flat_set.hpp
@@ -31,6 +30,7 @@ set(HEADERS
     include/swiss/math.hpp
     include/swiss/memory.hpp
     include/swiss/mixins.hpp
+    include/swiss/mocked_clock.hpp
     include/swiss/os_kind.hpp
     include/swiss/overloaded.hpp
     include/swiss/predicates.hpp

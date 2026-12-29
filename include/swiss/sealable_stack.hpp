@@ -49,7 +49,7 @@ class sealable_stack final {
     class node * expected = top_.load(std::memory_order::acquire);
     // NOLINTNEXTLINE(cppcoreguidelines-avoid-do-while)
     do {
-      if (node::is_seal(expected)) {
+      if (node::is_sealed(expected)) {
         return false;
       }
 

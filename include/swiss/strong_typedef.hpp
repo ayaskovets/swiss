@@ -23,8 +23,8 @@ class strong_typedef {
  public:
   template <typename... Args>
   explicit constexpr strong_typedef(Args &&... args) noexcept(
-      std::is_nothrow_constructible_v<T, Args...>)
-    requires(std::constructible_from<T, Args...>)
+      std::is_nothrow_constructible_v<value_type, Args...>)
+    requires(std::constructible_from<value_type, Args...>)
       : underlying_(std::forward<Args>(args)...) {}
 
  public:
@@ -42,7 +42,7 @@ class strong_typedef {
   }
 
  private:
-  T underlying_;
+  value_type underlying_;
 };
 
 }  // namespace swiss

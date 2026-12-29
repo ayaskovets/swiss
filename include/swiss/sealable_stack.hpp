@@ -190,22 +190,22 @@ class sealable_stack<T>::node final {
  public:
   template <typename... Args>
   explicit constexpr node(Args &&... args) noexcept(
-      std::is_nothrow_constructible_v<T, Args...>)
+      std::is_nothrow_constructible_v<value_type, Args...>)
       : value_(std::forward<Args>(args)...), next_(nullptr) {}
 
  public:
-  constexpr auto value() const noexcept -> T const & { return value_; }
-  constexpr auto value() noexcept -> T & { return value_; }
+  constexpr auto value() const noexcept -> const_reference { return value_; }
+  constexpr auto value() noexcept -> reference { return value_; }
 
  private:
-  T value_;
+  value_type value_;
   node * next_;
 
  private:
   /**
    * @note For accessing the pointer to the next node
    */
-  friend class sealable_stack<T>;
+  friend class sealable_stack<value_type>;
 };
 
 }  // namespace swiss

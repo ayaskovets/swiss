@@ -27,7 +27,7 @@ class frozen_flat_set final {
 
  public:
   // NOLINTNEXTLINE(google-explicit-constructor)
-  constexpr frozen_flat_set(std::array<T, Size> keys,
+  constexpr frozen_flat_set(std::array<value_type, Size> keys,
                             Compare const & comp = Compare())
       : keys_(std::move(keys)), comp_(comp) {
     std::sort(keys_.begin(), keys_.end(), comp_);
@@ -123,7 +123,7 @@ class frozen_flat_set final {
   }
 
  private:
-  std::array<T, Size> keys_;
+  std::array<value_type, Size> keys_;
   [[no_unique_address]] key_compare comp_;
 };
 

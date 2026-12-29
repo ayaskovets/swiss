@@ -29,7 +29,7 @@ class manual_lifetime {
 
  private:
   union Storage final {
-    T value;
+    value_type value;
 
     constexpr Storage() noexcept {}
     constexpr Storage(Storage const &) noexcept        = delete;

@@ -27,11 +27,11 @@ class leak_detector_allocator : public std::allocator<T> {
   };
 
  public:
-  using std::allocator<T>::allocator;
+  using std::allocator<value_type>::allocator;
 
  public:
-  constexpr auto allocate(std::size_t const n) -> pointer {
-    T * const ptr = std::allocator<T>::allocate(n);
+  constexpr auto allocate(std::size_t n) -> pointer {
+    pointer ptr = std::allocator<value_type>::allocate(n);
 
     auto const store_allocation_to = [ptr, n](auto & allocations) -> void {
       if (allocations.count(ptr)) [[unlikely]] {
@@ -50,19 +50,19 @@ class leak_detector_allocator : public std::allocator<T> {
         store_allocation_to(allocations_);
       }
     } catch (...) {
-      std::allocator<T>::deallocate(ptr, n);
+      std::allocator<value_type>::deallocate(ptr, n);
       throw;
     }
 
     return ptr;
   }
 
-  constexpr auto allocate_at_least(std::size_t const n)
-      -> std::allocation_result<T *> {
+  constexpr auto allocate_at_least(std::size_t n)
+      -> std::allocation_result<pointer> {
     return {.ptr = allocate(n), .count = n};
   }
 
-  constexpr void deallocate(T * const ptr, std::size_t const n) {
+  constexpr void deallocate(pointer ptr, std::size_t n) {
     auto const erase_allocation_from = [ptr, n](auto & allocations) -> void {
       auto const allocation = allocations.find(ptr);
       if (allocation == allocations.end()) [[unlikely]] {
@@ -76,7 +76,8 @@ class leak_detector_allocator : public std::allocator<T> {
       if (leaked_bytes != 0) [[unlikely]] {
         throw std::runtime_error(std::format(
             "leak_detector_allocator::deallocate(): leaked {} bytes {:p}",
-            leaked_bytes * sizeof(T), static_cast<void const * const>(ptr)));
+            leaked_bytes * sizeof(value_type),
+            static_cast<void const * const>(ptr)));
       }
 
       allocations.erase(allocation);
@@ -88,7 +89,7 @@ class leak_detector_allocator : public std::allocator<T> {
       erase_allocation_from(allocations_);
     }
 
-    std::allocator<T>::deallocate(ptr, n);
+    std::allocator<value_type>::deallocate(ptr, n);
   }
 
  public:

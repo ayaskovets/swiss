@@ -26,8 +26,8 @@ class ebo<T, true, CompileTimeValue> {
 
  public:
   constexpr ebo() = delete;
-  explicit constexpr ebo(T value) noexcept(
-      std::is_nothrow_move_constructible_v<T>)
+  explicit constexpr ebo(value_type value) noexcept(
+      std::is_nothrow_move_constructible_v<value_type>)
       : value_(std::move(value)) {}
 
  public:
@@ -69,7 +69,7 @@ class ebo<T, false, CompileTimeValue> {
   };
 
  private:
-  static constexpr T const value_ = CompileTimeValue;
+  static constexpr value_type const value_ = CompileTimeValue;
 };
 
 }  // namespace swiss

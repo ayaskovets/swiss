@@ -22,8 +22,8 @@ class alignas(Alignment) aligned {
  public:
   template <typename... Args>
   explicit constexpr aligned(Args &&... args) noexcept(
-      std::is_nothrow_constructible_v<T, Args...>)
-    requires(std::constructible_from<T, Args...>)
+      std::is_nothrow_constructible_v<value_type, Args...>)
+    requires(std::constructible_from<value_type, Args...>)
       : value_(std::forward<Args>(args)...) {}
 
  public:
@@ -41,7 +41,7 @@ class alignas(Alignment) aligned {
   }
 
  private:
-  alignas(Alignment) T value_;
+  alignas(Alignment) value_type value_;
 };
 
 }  // namespace swiss
